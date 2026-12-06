@@ -1,37 +1,104 @@
-# RingAvity
+<div align="center">
 
-**An open-source, knowledge-grounded agent platform for plant benzenoid enzyme discovery and rational redesign.**
+<h1>RingAvity</h1>
 
-- **Live Community Demo Instance (optional hosted server):** https://ringavity.org
-- **Benchmark Suite & Interactive Results Preview:** https://ringavity.github.io/RingAvity-Benchmarks/
-- **Permanent Benchmark Archive (Zenodo DOI):** https://doi.org/10.5281/zenodo.24897747
-- **Benchmarks Repository:** https://github.com/RingAvity/RingAvity-Benchmarks
+<p><strong>An Open-Source, Knowledge-Grounded Agent Platform for Discovering and Redesigning Plant Aromatic Biosynthetic Enzymes</strong></p>
+
+<p>
+  <a href="https://doi.org/10.5281/zenodo.24897747"><img src="https://img.shields.io/badge/Zenodo-10.5281%2Fzenodo.24897747-1D4E89?style=for-the-badge&logo=zenodo&logoColor=white" alt="Zenodo DOI"></a>
+  <a href="https://ringavity.github.io/RingAvity-Benchmarks/"><img src="https://img.shields.io/badge/Benchmarks-Interactive%20Preview-2D6A4F?style=for-the-badge&logo=githubpages&logoColor=white" alt="Interactive Preview"></a>
+  <a href="https://ringavity.org"><img src="https://img.shields.io/badge/Web%20Workbench-Live%20Demo-0F766E?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Live Demo"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-334155?style=for-the-badge" alt="MIT License"></a>
+</p>
+
+<p>
+  <a href="#overview">Overview</a> &bull;
+  <a href="#architecture">Architecture</a> &bull;
+  <a href="#benchmark-highlights">Benchmarks</a> &bull;
+  <a href="#repositories--data">Repositories & Data</a> &bull;
+  <a href="#citation">Citation</a>
+</p>
+
+<img src="assets/Fig1_Platform_Workflow.png" alt="RingAvity Interactive Workbench" width="96%">
+
+</div>
+
+---
 
 ## Overview
-RingAvity integrates a curated plant benzenoid/phenylpropanoid reaction knowledge graph (59,772 articles, 371,172 structured enzyme–reaction assertions, and 193,675 reactions) with a decoupled agentic workflow (`RingAgent`) and multi-tier structural modeling (Boltz-2.1 holo co-folding, GNINA active-site minimization/redocking, and OpenMM 8 CUDA molecular dynamics near-attack conformation analysis).
 
-## Key Verified Capabilities (E1–E7)
-- **Model-Agnostic Knowledge Grounding (E1–E3):** Across four cross-scale paired LLM backbones (`Qwen3.8-27B`, `Qwen4-Max`, `GPT-6.2-Sol`, `GPT-6.2-Astra`), RingAvity elevates Grounded QA by +58.7 to +78.3 percentage points (reaching 89.7% overall and up to 93.3% on long-tail plant enzymes), achieves 99.1–100.0% Crossref-verified DOI validity (79–117 valid 2025–2026 citations vs. 0 across all seven standalone LLMs), and delivers 97.5–100.0% 5-axis design feasibility across 80 plant aromatic enzyme targets with zero catalytic-core violations.
-- **Cofactor-Aware Holo Structural Fidelity (E4):** Across 25 cofactor-dependent plant crystal enzymes, co-folded holo modeling halves median ligand RMSD (0.707 A vs. 1.250 A, Wilcoxon *p* = 0.00135) and eliminates cofactor steric clashes (0.0% vs. 32.0% for Boltz-2.1; 0.0% vs. 48.0% for GNINA).
-- **Tiered Structural Triage & Mechanistic MD-NAC (E5–E7):** Validated across 500 ProteinGym v1.0 enzyme mutants (20 families), 102 out-of-distribution CatPred enzyme–substrate complexes (*pKm* rho = +0.390, *p* = 0.0022), and 3.6 ns homotetramer OpenMM 8 CUDA MD on AtPAL1 variants (ranking candidate A6 first at 31.6% NAC while rejecting static-docking negative decoy A7 at 0.89% NAC).
+Volatile benzenoids and phenylpropanoids drive floral fragrance and flavor quality across horticultural crops such as *Prunus mume*, *Jasminum sambac*, *Osmanthus fragrans*, *Camellia sinensis*, and orchids. Yet enzyme discovery and rational redesign remain fragmented across species-specific literature, metabolic repositories, co-folding models, docking engines, and molecular dynamics (MD) tools.
 
-## Self-Hosting & Reproducibility
-RingAvity is designed for permanent, self-hostable deployment using standard FastAPI + React containers and pluggable OpenAI-compatible LLM endpoints (supporting both cloud frontier models and local/low-cost open-weight backbones such as 27B models). All benchmark tables, sanitized logs, and representative structural complexes are permanently archived on Zenodo (`10.5281/zenodo.24897747`).
+**RingAvity** unifies these layers inside an open-source, model-agnostic browser workbench and MCP-accessible agent (**RingAgent**):
 
-## Authors & Citation
-- **Yuan Xu** — College of Computer and Cyber Security, Fujian Normal University ([ORCID: 0009-0007-7651-4226](https://orcid.org/0009-0007-7651-4226))
-- **Kai Zhao*** — College of Life Sciences, Fujian Normal University ([ORCID: 0000-0003-0468-2128](https://orcid.org/0000-0003-0468-2128))
+- **Hybrid Reaction Knowledge Graph (M1)** — Indexes **59,772** plant aromatic articles (2000–2026), **889,983** vector chunks, **371,172** structured KG assertions, and **193,675** mapped reactions across PMN, Rhea, KEGG, BRENDA, UniProt, and PDB.
+- **Catalytic-Core Lock & Tail Truncation (M2)** — Automatically freezes conserved catalytic and cofactor-binding residues while identifying disordered terminal tails (e.g., AtPAL1 &Delta;N33).
+- **Cofactor-Aware Structure & Physics Funnel (M3–M6)** — Couples **Boltz-2.1** holo complex folding (protein + substrate + native cofactor), **GNINA 1.1** active-site 3D CNN docking, and **OpenMM 8** (AMBER14 / GBn2 / OpenFF 2.2.0) near-attack conformation (NAC) screening into a traceable archive.
+- **Swappable LLM Backbone** — Decouples domain memory and physical validation from model scale, supporting lightweight open-weight models (e.g., 27B) as well as commercial OpenAI-compatible endpoints.
+
+---
+
+## Architecture
+
+<div align="center">
+  <img src="assets/Fig2_Architecture_and_KG_Retrieval.png" alt="RingAvity Architecture and Retrieval Ablation" width="96%">
+</div>
+
+| Module | Capability | Core Stack |
+|---|---|---|
+| **M1 · Hybrid KG** | Lexical (BM25) + dense vector + reaction-graph traversal with live Crossref DOI grounding | SQLite FTS5 · Dense Index · Reaction KG |
+| **M2 · Core Lock** | Catalytic core & cofactor residue protection; automated disordered-tail detection | UniProt Annotations · 3D Pocket Rules |
+| **M3 · Holo Folding** | Co-folding of protein, native substrate, and mandatory cofactors (NADPH, SAM, HEM, MIO, CoA, UDP-sugars) | Boltz-2.1 |
+| **M4 · Pocket Docking** | Active-site 24 Å pocket box localization, minimization, redocking, and 3D CNN scoring | GNINA 1.1 |
+| **M5 · Catalytic MD** | 300 K explicit-geometry near-attack conformation (NAC) trajectory sampling | OpenMM 8 · AMBER14 · OpenFF 2.2.0 |
+| **M6 · Multi-Metric Rank** | Joint ranking across pLDDT, ligand ipTM, GNINA score, MD-NAC, and verified citations | Traceable JSON / ZIP Archive |
+
+---
+
+## Benchmark Highlights
+
+All evaluations across **E1–E7** are independently archived in [`RingAvity-Benchmarks`](https://github.com/RingAvity/RingAvity-Benchmarks) and permanently deposited on Zenodo ([`10.5281/zenodo.24897747`](https://doi.org/10.5281/zenodo.24897747)).
+
+| Benchmark | Scale | Key Verified Result |
+|---|---|---|
+| **E1 · Retrieval Ablation** | 100 stratified queries | Recall@5: **26.0%** (BM25) &rarr; **47.0%** (Hybrid) &rarr; **86.0%** overall / **100.0%** long-tail (MRR@5 = **0.793**) |
+| **E2 · 12-System Stratified QA & DOI Audit** | 360 questions &times; 12 systems (4,320 evals) | **89.7%** grounded QA (Qwen4-Max), **99.1–100.0%** Crossref-valid DOIs, **79–117** valid 2025–2026 citations (**0** across all 7 standalone LLMs) |
+| **E2 · Open-Weight Elevation** | 4 cross-scale paired backbones | **Qwen3.8-27B** rises from **0.0%** &rarr; **75.3%** grounded QA (**+75.3 pp**), beating all 7 standalone frontier LLMs at **&#36;0.15 / 440 tasks** (~1/78 cost of Claude Opus 5.5) |
+| **E3 · Rational Redesign Feasibility** | 80 plant aromatic targets &times; 12 systems | **97.5–100.0%** five-axis feasibility with **0** catalytic-core violations (vs. **0.0–2.5%** for standalone LLMs & Vector-RAG) |
+| **E4 · Paired Holo vs. Apo Folding** | 25 cofactor-dependent plant crystals | Median Boltz-2.1 ligand RMSD halved (**0.707 vs. 1.250 Å**, *P* = 0.00135); cofactor clashes eliminated (**0.0% vs. 32.0%**; GNINA **0.0% vs. 48.0%**) |
+| **E5 · AtPAL1 Homotetramer MD** | 8 constructs &times; 3 &times; 150 ps (3.6 ns CUDA) | Rejects deceptive static decoy **A7** (GNINA &minus;8.05 &rarr; **0.9% NAC**); prioritizes **A6** (&Delta;N33-V268I/I469V/Q494N, pLDDT **0.951**, **31.6% NAC** vs. **0.0% WT**) |
+| **E6 · ProteinGym v1.0 DMS** | 500 variants / 20 enzyme families (100% completion) | Active-site (&le;10 Å) GNINA surges **7.5&times;** (**&rho; = +0.350**, *P* = 0.00048); distal (&gt;10 Å) governed by core burial (**&rho; = &minus;0.303**, *P* &lt; 10<sup>&minus;9</sup>) |
+| **E7 · CatPred Out-of-Distribution** | 102 unseen EC–substrate complexes (59 *K*<sub>m</sub>) | Zero-shot cross-family p*K*<sub>m</sub> Spearman **&rho; = +0.390** (*P* = 0.0022), Pearson ***r* = +0.388** (*P* = 0.0024) |
+
+---
+
+## Repositories & Data
+
+| Resource | Link | Description |
+|---|---|---|
+| **Platform Repository** | [`RingAvity/RingAvity`](https://github.com/RingAvity/RingAvity) | Source code, MCP server, self-hosting deployment guide, and live demo portal |
+| **Benchmark Suite** | [`RingAvity/RingAvity-Benchmarks`](https://github.com/RingAvity/RingAvity-Benchmarks) | Tables S1–S7 (Excel & CSV), audit logs, and verification artifacts |
+| **Interactive Data Preview** | [`ringavity.github.io/RingAvity-Benchmarks`](https://ringavity.github.io/RingAvity-Benchmarks/) | Standalone academic HTML browser for all E1–E7 tables and summaries |
+| **Zenodo Permanent Archive** | [`10.5281/zenodo.24897747`](https://doi.org/10.5281/zenodo.24897747) | Versioned snapshot including 24 sanitized LLM logs & 110 Boltz-2.1 3D complexes |
+| **Community Web Instance** | [`ringavity.org`](https://ringavity.org) | Optional hosted preview workbench *(availability subject to institutional hosting)* |
+
+> **Release Note:** Clean self-hostable Docker source packaging and database-rebuilding connectors (respecting upstream academic licenses for BRENDA, KEGG, and PMN/PlantCyc) are being finalized alongside manuscript peer review. All E1–E7 raw tables, logs, and 3D structural complexes are immediately available on Zenodo and `RingAvity-Benchmarks`.
+
+---
+
+## Citation
+
+If you use RingAvity, its benchmark datasets, or its cofactor-aware screening protocol in your research, please cite:
 
 ```bibtex
-@dataset{xu_zhao_2026_ringavity_benchmarks,
-  author    = {Xu, Yuan and Zhao, Kai},
-  title     = {RingAvity Benchmark Archive and Supplementary Data (E1-E7)},
-  year      = {2026},
-  publisher = {Zenodo},
-  version   = {v1.0.0},
-  doi       = {10.5281/zenodo.24897747}
+@dataset{xu_zhao_2026_ringavity,
+  author       = {Xu, Yuan and Zhao, Kai},
+  title        = {RingAvity: An Open-Source Knowledge-Grounded Agent Platform for Plant Aromatic Biosynthetic Enzyme Discovery and Redesign},
+  year         = {2026},
+  publisher    = {Zenodo},
+  doi          = {10.5281/zenodo.24897747},
+  url          = {https://doi.org/10.5281/zenodo.24897747}
 }
 ```
 
-## License
-MIT License.
+**Maintainers:** Yuan Xu ([ORCID: 0009-0007-7651-4226](https://orcid.org/0009-0007-7651-4226)) & Prof. Kai Zhao ([ORCID: 0000-0003-0468-2128](https://orcid.org/0000-0003-0468-2128)), Fujian Normal University.
