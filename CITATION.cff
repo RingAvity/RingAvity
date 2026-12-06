@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+title: "RingAvity: Knowledge-Grounded Plant Benzenoid Enzyme Discovery and Rational Redesign Benchmarks (E1-E7)"
+message: "If you use RingAvity or its benchmark datasets, please cite this archive."
+type: dataset
+authors:
+  - family-names: Xu
+    given-names: Yuan
+    affiliation: College of Computer and Cyber Security, Fujian Normal University
+    orcid: https://orcid.org/0009-0007-7651-4226
+  - family-names: Zhao
+    given-names: Kai
+    affiliation: College of Life Sciences, Fujian Normal University
+    orcid: https://orcid.org/0000-0003-0468-2128
+doi: 10.5281/zenodo.24897747
+version: 1.0.0
+date-released: 2026-12-07
+license: CC-BY-4.0
+repository-code: https://github.com/RingAvity/RingAvity-Benchmarks
+url: https://ringavity.github.io/RingAvity-Benchmarks/
