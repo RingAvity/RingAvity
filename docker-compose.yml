@@ -1,0 +1,107 @@
+services:
+  api:
+    build: .
+    container_name: ringavity-api
+    ports:
+      - "${RINGAVITY_PORT:-8783}:8783"
+    environment:
+      DATA_ROOT: /app/data
+      DATABASE_PATH: /app/data/db/main.sqlite
+      DATABASE_URL: ${DATABASE_URL:-}
+      PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-http://localhost:8783}
+      RINGAVITY_LOCAL_AUTH: ${RINGAVITY_LOCAL_AUTH:-true}
+      RINGAVITY_ORG_NAME: ${RINGAVITY_ORG_NAME:-RingAvity Open Workbench}
+      RINGAVITY_CONTACT_EMAIL: ${RINGAVITY_CONTACT_EMAIL:-contact@ringavity.org}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_BASE_URL: ${OPENAI_BASE_URL:-https://api.openai.com/v1}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4o-mini}
+      BOLTZ_API_KEY: ${BOLTZ_API_KEY:-}
+      RINGAVITY_COMPUTE_ENABLED: ${RINGAVITY_COMPUTE_ENABLED:-false}
+      RINGAVITY_COMPUTE_BACKEND: ${RINGAVITY_COMPUTE_BACKEND:-remote_http}
+      RINGAVITY_WORKER_URL: ${RINGAVITY_WORKER_URL:-http://compute-worker:8080}
+      RINGAVITY_WORKER_TOKEN: ${RINGAVITY_WORKER_TOKEN:-change-me-local-worker-token}
+      S3_ENDPOINT_URL: ${S3_ENDPOINT_URL:-}
+      S3_BUCKET: ${S3_BUCKET:-}
+      S3_ACCESS_KEY_ID: ${S3_ACCESS_KEY_ID:-}
+      S3_SECRET_ACCESS_KEY: ${S3_SECRET_ACCESS_KEY:-}
+    volumes:
+      - ringavity_data:/app/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8783/api/v1/health"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+
+  scheduler:
+    build: .
+    container_name: ringavity-scheduler
+    command: ["python", "-m", "ringavity.scheduler"]
+    environment:
+      DATA_ROOT: /app/data
+      DATABASE_PATH: /app/data/db/main.sqlite
+      PUBLIC_BASE_URL: http://api:8783
+      RINGAVITY_COMPUTE_ENABLED: ${RINGAVITY_COMPUTE_ENABLED:-false}
+      RINGAVITY_FC_PROVIDER: ringavity.fc_direct:DirectProvider
+      RINGAVITY_WORKER_URL: ${RINGAVITY_WORKER_URL:-http://compute-worker:8080}
+      RINGAVITY_WORKER_TOKEN: ${RINGAVITY_WORKER_TOKEN:-change-me-local-worker-token}
+      RINGAVITY_PROGRESS_CALLBACK_URL: http://api:8783/api/v1/internal/job-progress
+      BOLTZ_API_KEY: ${BOLTZ_API_KEY:-}
+    volumes:
+      - ringavity_data:/app/data
+    depends_on:
+      - api
+    restart: unless-stopped
+
+  # Optional local NVIDIA GPU compute worker (enable with: docker compose --profile gpu up -d)
+  compute-worker:
+    profiles: ["gpu"]
+    build:
+      context: ./workers/compute_worker
+      dockerfile: Dockerfile.gpu
+    container_name: ringavity-compute-worker
+    environment:
+      RINGAVITY_WORKER_TOKEN: ${RINGAVITY_WORKER_TOKEN:-change-me-local-worker-token}
+      OPENMM_DEFAULT_PLATFORM: ${OPENMM_DEFAULT_PLATFORM:-CUDA}
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    restart: unless-stopped
+
+  # Optional PostgreSQL database (enable with: docker compose --profile postgres up -d)
+  postgres:
+    profiles: ["postgres"]
+    image: postgres:16-alpine
+    container_name: ringavity-postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-ringavity}
+      POSTGRES_USER: ${POSTGRES_USER:-ringavity}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me-postgres}
+    volumes:
+      - ringavity_pg:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  # Optional S3-compatible object storage (enable with: docker compose --profile s3 up -d)
+  minio:
+    profiles: ["s3"]
+    image: minio/minio:latest
+    container_name: ringavity-minio
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${S3_ACCESS_KEY_ID:-ringavity}
+      MINIO_ROOT_PASSWORD: ${S3_SECRET_ACCESS_KEY:-change-me-minio-secret}
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - ringavity_s3:/data
+    restart: unless-stopped
+
+volumes:
+  ringavity_data:
+  ringavity_pg:
+  ringavity_s3:

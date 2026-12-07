@@ -1,0 +1,21 @@
+# Core RingAvity API & Workbench dependencies (MIT / open-source stack)
+fastapi>=0.115.0,<1.0.0
+uvicorn[standard]>=0.32.0,<1.0.0
+httpx>=0.27.0,<1.0.0
+pydantic>=2.8.0,<3.0.0
+jsonschema>=4.22.0,<5.0.0
+email-validator>=2.2.0,<3.0.0
+python-multipart>=0.0.12,<1.0.0
+defusedxml>=0.7.1,<1.0.0
+PyJWT>=2.9.0,<3.0.0
+cryptography>=43.0.0,<52.0.0
+sse-starlette>=2.1.0,<4.0.0
+gemmi>=0.7.0,<1.0.0
+
+# Optional AI / RingAgent & structure prediction integrations
+openai>=1.60.0
+openai-agents>=0.1.0
+boltz-api>=0.40.0
+
+# Optional S3-compatible object storage (MinIO / AWS S3 / R2)
+# boto3>=1.35.0

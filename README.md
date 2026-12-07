@@ -85,6 +85,47 @@ All evaluations across **E1–E7** are independently archived in [`RingAvity-Ben
 > **Release Note:** Clean self-hostable Docker source packaging and database-rebuilding connectors (respecting upstream academic licenses for BRENDA, KEGG, and PMN/PlantCyc) are being finalized alongside manuscript peer review. All E1–E7 raw tables, logs, and 3D structural complexes are immediately available on Zenodo and `RingAvity-Benchmarks`.
 
 ---
+---
+
+## Quickstart (Self-Hosted Docker / Option A Open-Source Stack)
+
+RingAvity ships as a decoupled, vendor-neutral open-source stack (**MIT License**) with a bundled **CC BY 4.0 / Public Domain Mini Demo Knowledge Base** (`data/demo/ringavity_demo.sqlite`, 3.8 MB) so you can run the full workbench locally in under 60 seconds:
+
+```bash
+git clone https://github.com/RingAvity/RingAvity.git
+cd RingAvity
+cp .env.example .env
+docker compose up -d --build
+# Open http://localhost:8783
+```
+
+To enable local **GNINA** docking and **OpenMM 8** 14 Å pocket-shell molecular dynamics on an NVIDIA GPU host:
+
+```bash
+# Set RINGAVITY_COMPUTE_ENABLED=true in .env, then:
+docker compose --profile gpu up -d --build
+```
+
+### Repository Structure
+
+```text
+RingAvity/
+├── apps/
+│   ├── api/ringavity/        # FastAPI workbench, RingAgent, unified search, Boltz-2.1, GNINA & OpenMM 8 orchestration
+│   └── web/                  # React / Mol* / RDKit.js web workbench (src + production SPA bundle)
+├── backend/agent/            # RingAgent system prompt & domain skill specifications
+├── workers/compute_worker/   # Pluggable NVIDIA GPU worker (GNINA + OpenMM 8, local Docker or remote HTTP)
+├── packages/contracts/       # SHA-256 sealed docking job & result JSON schemas
+├── scripts/                  # Public data ingestion (Rhea/ChEBI/PlantCyc/KEGG) & scientific smoke tests
+├── data/demo/                # Bundled CC BY 4.0 / Public Domain Mini Demo SQLite KB (128 enzymes, 2,018 Rhea reactions)
+├── docs/SELF_HOSTING.md      # Full self-hosting, GPU worker, S3/MinIO, and full-KB rebuild guide
+├── DATA_LICENSES.md          # Upstream scientific database license matrix & attributions
+├── docker-compose.yml        # Zero-config SQLite + optional GPU / PostgreSQL / MinIO S3 profiles
+├── Dockerfile                # Unified API + Web container
+└── LICENSE                   # MIT License
+```
+
+See [docs/SELF_HOSTING.md](docs/SELF_HOSTING.md) and [DATA_LICENSES.md](DATA_LICENSES.md) for deployment details, optional S3/PostgreSQL profiles, and instructions to rebuild the full-scale knowledge graph from authorized upstream releases.
 
 ## Citation
 

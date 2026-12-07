@@ -1,8 +1,28 @@
+# Python
 __pycache__/
 *.py[cod]
+*.egg-info/
 .venv/
 venv/
+
+# Secrets & local runtime state
 .env
-*.env
+.env.*
+!.env.example
+data/db/
+data/cache/
+data/artifacts/
+data/raw/
+data/incoming/
+data/runs/
+data/tmp/
+data/indexes/
+data/literature/
+!data/demo/
+!data/demo/ringavity_demo.sqlite
+
+# OS & editors
 .DS_Store
-*.log
+Thumbs.db
+.vscode/
+.idea/
