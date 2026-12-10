@@ -132,8 +132,8 @@ See [docs/SELF_HOSTING.md](docs/SELF_HOSTING.md) and [DATA_LICENSES.md](DATA_LIC
 If you use RingAvity, its benchmark datasets, or its cofactor-aware screening protocol in your research, please cite:
 
 ```bibtex
-@dataset{xu_zhao_2026_ringavity,
-  author       = {Xu, Yuan and Zhao, Kai},
+@dataset{wu_xu_zhao_2026_ringavity,
+  author       = {Wu, Yaqi and Xu, Yuan and Zhao, Kai},
   title        = {RingAvity: An Open-Source Knowledge-Grounded Agent Platform for Plant Aromatic Biosynthetic Enzyme Discovery and Redesign},
   year         = {2026},
   publisher    = {Zenodo},
@@ -142,4 +142,4 @@ If you use RingAvity, its benchmark datasets, or its cofactor-aware screening pr
 }
 ```
 
-**Maintainers:** Yuan Xu ([ORCID: 0009-0007-7651-4226](https://orcid.org/0009-0007-7651-4226)) & Prof. Kai Zhao ([ORCID: 0000-0003-0468-2128](https://orcid.org/0000-0003-0468-2128)), Fujian Normal University.
+**Maintainers:** Yaqi Wu\* ([ORCID: 0009-0002-4357-1324](https://orcid.org/0009-0002-4357-1324)), Yuan Xu\* ([ORCID: 0009-0007-7651-4226](https://orcid.org/0009-0007-7651-4226)) (\*equal contribution / co-first authors) & Prof. Kai Zhao ([ORCID: 0000-0003-0468-2128](https://orcid.org/0000-0003-0468-2128)), Fujian Normal University.
