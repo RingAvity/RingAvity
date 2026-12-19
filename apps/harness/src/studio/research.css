@@ -1,0 +1,328 @@
+.board-surface:not([hidden]),
+.chat-surface:not([hidden]) {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+}
+.research-board {
+  overflow: auto;
+  flex: 1;
+  min-height: 0;
+  padding: 12px clamp(16px, 4vw, 58px) 60px;
+}
+.research-inner {
+  max-width: 1060px;
+  margin: 0 auto;
+}
+.research-inner nav {
+  display: flex;
+  gap: clamp(2px, 1.3vw, 15px);
+  overflow: auto;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 30px;
+  scrollbar-width: thin;
+}
+.research-inner nav button {
+  padding: 12px 5px;
+  border-radius: 0;
+  color: var(--sub);
+  border-bottom: 2px solid transparent;
+  transform: none;
+}
+.research-inner nav button[aria-pressed='true'] {
+  color: var(--key);
+  border-color: var(--key);
+}
+.research-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(235px, 1fr);
+  gap: clamp(20px, 4vw, 55px);
+  align-items: start;
+}
+.lookup form {
+  display: flex;
+  align-items: center;
+  padding: 7px 7px 7px 14px;
+  gap: 8px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+}
+.lookup form:focus-within {
+  border-color: var(--key);
+}
+.lookup form svg {
+  width: 18px;
+  color: var(--sub);
+}
+.lookup form input {
+  outline: none;
+  background: none;
+  border: none;
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+}
+.lookup input[type='file'] {
+  max-width: 100%;
+  font-size: 14px;
+  margin-top: 16px;
+}
+.lookup .try,
+.row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+}
+.lookup .try button {
+  color: var(--key);
+  background: var(--rail);
+}
+.research-inner :is(h2, h3) {
+  font-size: 17px;
+  font-weight: 550;
+  line-height: 1.55;
+}
+.research-inner h2 {
+  font-size: 22px;
+}
+.research-inner :is(article, p, .pin) {
+  overflow-wrap: anywhere;
+}
+.research-inner p,
+.pin small,
+.pin span,
+.pinned a,
+.lookup a {
+  color: var(--sub);
+  font-size: 14px;
+  margin: 7px 0;
+}
+.research-inner a {
+  color: var(--key);
+}
+.lookup article {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--border);
+  display: flow-root;
+}
+.board-next,.next-actions {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:8px;
+  font-size:14px;
+}
+.board-next {margin:0 0 18px}
+.board-next strong {flex:1 1 210px;min-width:0;overflow-wrap:anywhere;font-weight:550}
+.next-actions {clear:both;padding-top:12px}
+.record-selected .next-actions {animation:show-next .16s ease-out}
+@keyframes show-next {from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.record-selected .next-actions{animation:none}}
+@media(max-width:600px){.board-next strong{flex-basis:100%}.board-next button,.next-actions button{padding:8px 10px}}
+.lookup .molecule {
+  float: right;
+  width: min(42%, 195px);
+  margin-left: 12px;
+}
+.lookup .molecule svg {
+  width: 100%;
+  height: auto;
+}
+[data-theme='dark'] .lookup .molecule {
+  background: white;
+  border-radius: 12px;
+}
+.pinned {
+  background: var(--rail);
+  border-radius: 15px;
+  padding: 20px;
+}
+.pin {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 5px;
+  border-top: 1px solid var(--border);
+  margin-top: 12px;
+  padding-top: 12px;
+}
+.pin small,
+.pin strong,
+.pin span {
+  display: block;
+}
+.pin strong {
+  font-weight: 500;
+}
+.pin span,
+.pin small {
+  font-size: 13px;
+  margin: 2px 0;
+}
+.pin a {
+  margin: 0;
+}
+.pin button {
+  color: var(--sub);
+  padding: 5px;
+}
+.lookup textarea,
+.setup-guide textarea {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  width: 100%;
+  min-height: 150px;
+  border-radius: 14px;
+  resize: vertical;
+  margin: 14px 0;
+  padding: 14px;
+}
+.other-login {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 6px;
+}
+.other-login button {
+  font-size: 13px;
+  color: var(--sub);
+}
+.university {
+  text-align: center;
+}
+.university img {
+  max-width: 100%;
+  height: auto;
+}
+.reader-form {
+  display: grid;
+  gap: 10px;
+}
+.reader-form input {
+  max-width: 100px;
+}
+.reader-form .solid {
+  justify-content: center;
+}
+.return-board {
+  max-width: 95%;
+  margin-bottom: 7px;
+  color: var(--key);
+  background: var(--tint);
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.setup-guide {
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 22px;
+  margin: 22px 0;
+}
+.setup-guide textarea {
+  height: 190px;
+  font-size: 14px;
+  line-height: 1.65;
+}
+.setup-guide .solid {
+  padding: 10px 17px;
+}
+.setup-guide h2 {
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+@container (max-width:760px) {
+  .research-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+  .research-inner nav {
+    margin-bottom: 18px;
+  }
+  .lookup .try button {
+    padding: 6px 8px;
+  }
+  .research-board {
+    padding: 6px 15px 42px;
+  }
+}
+@container (max-width:460px) {
+  .research-inner nav {
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+  .research-inner nav button {
+    padding: 7px 2px;
+    font-size: 13px;
+  }
+  .lookup .molecule {
+    float: none;
+    margin: 0 auto;
+    width: 55%;
+  }
+}
+.attachment {
+  display: flex;
+  align-items: center;
+  border-radius: 10px;
+  background: var(--rail);
+  max-width: 100%;
+}
+.attachment button:first-child {
+  min-width: 0;
+}
+.attachment button span {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.attachment img {
+  width: 52px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+.attachment button:last-child {
+  flex: none;
+}
+.uploads small {
+  font-size: 13px;
+  color: var(--sub);
+  display: block;
+  width: 100%;
+}
+.document-preview img {
+  max-width: 100%;
+  max-height: 60dvh;
+  object-fit: contain;
+}
+.document-preview textarea {
+  background: var(--rail);
+  padding: 13px;
+  min-height: 36dvh;
+  border-radius: 9px;
+  width: 100%;
+  border: 1px solid var(--border);
+}
+.sheet:has(.document-preview) {
+  width: min(760px, 94vw);
+  overflow-wrap: anywhere;
+}
+.responseActions,
+.reference-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+.reference-links button {
+  background: var(--tint);
+  color: var(--key);
+  overflow-wrap: anywhere;
+}

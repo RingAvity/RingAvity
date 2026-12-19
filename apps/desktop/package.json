@@ -1,0 +1,10 @@
+{
+ "name":"ringavity-harness",
+ "productName":"RingAvity",
+ "version":"1.0.0",
+ "private":true,
+ "main":"main.cjs",
+ "scripts":{"start":"electron .","test":"node --test test.cjs"},
+ "officeRuntime":{"yauzl":"3.4.0","xlsx":"0.20.3","docx":"9.6.1","xml-js":"1.6.11"},
+ "devDependencies":{"electron":"43.8.3"}
+}

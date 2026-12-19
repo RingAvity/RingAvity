@@ -1,0 +1,3 @@
+import ELK from 'elkjs/lib/elk.bundled.js';
+const elk=new ELK();
+self.onmessage=async(e:MessageEvent)=>{try{const graph=await elk.layout({id:'root',layoutOptions:{'elk.algorithm':'layered','elk.direction':'RIGHT','elk.spacing.nodeNode':'45','elk.layered.spacing.nodeNodeBetweenLayers':'70'},children:e.data.nodes.map((n:{id:string;type:string})=>({id:n.id,width:n.type==='reaction'?175:260,height:n.type==='reaction'?125:235})),edges:e.data.edges.map((d:{id:string;source:string;target:string})=>({id:d.id,sources:[d.source],targets:[d.target]}))});self.postMessage({positions:graph.children?.map(n=>({id:n.id,x:n.x||0,y:n.y||0}))});}catch{self.postMessage({positions:[]});}};

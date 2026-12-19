@@ -1,0 +1,24 @@
+# RingAvity Pluggable GPU Compute Worker (GNINA + OpenMM 8 + RDKit)
+# Supports any NVIDIA CUDA workstation, Slurm node, or container host.
+FROM mambaorg/micromamba:1.5.10-cuda12.1.1-ubuntu22.04
+
+USER root
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    curl ca-certificates openbabel \
+    && rm -rf /var/lib/apt/lists/*
+
+USER $MAMBA_USER
+RUN micromamba install -y -n base -c conda-forge -c omnia \
+    python=3.11 openmm=8.1 openmmforcefields pdbfixer rdkit mdtraj numpy \
+    fastapi uvicorn pydantic httpx \
+    && micromamba clean --all --yes
+
+# Optional: install GNINA binary for CNN-scored docking
+USER root
+RUN curl -fsSL https://github.com/gnina/gnina/releases/download/v1.3/gnina -o /usr/local/bin/gnina \
+    && chmod +x /usr/local/bin/gnina || true
+
+WORKDIR /worker
+COPY server.py /worker/server.py
+EXPOSE 8080
+CMD ["/opt/conda/bin/uvicorn", "server:app", "--host", "0.0.0.0", "--port", "8080"]

@@ -1,0 +1,72 @@
+.science-view{margin:14px 0 22px;min-width:0}
+.science-view .case-trace,.science-view .protein-viewer,.graph-canvas{height:clamp(360px,51vh,610px);position:relative;border-radius:16px;overflow:hidden;background:var(--rail)}
+.science-view .case-trace canvas,.science-view .molstar-canvas{width:100%;height:100%;position:absolute;inset:0;touch-action:none}
+.science-view .molstar-canvas>.msp-plugin{position:absolute;inset:0}
+.science-view .viewer-message,.view-state{display:flex;align-items:center;justify-content:center;gap:10px;min-height:130px;color:var(--sub)}
+.science-view .viewer-message{position:absolute;inset:0;background:var(--rail)}
+.view-state svg,.viewer-message svg{animation:turn-model 1s linear infinite}
+@keyframes turn-model{to{transform:rotate(360deg)}}
+.science-view :is(.protein-heading,.viewer-bottom,.confidence-legend){display:flex;gap:10px;align-items:center;position:absolute;left:16px;z-index:1;background:var(--paper);padding:4px 10px;border-radius:10px;font-size:13px}
+.science-view .protein-heading{top:14px}
+.science-view .viewer-bottom{bottom:13px;right:16px;justify-content:space-between}
+.science-view .confidence-legend{top:52px}.confidence-legend i{width:58px;height:5px;background:linear-gradient(90deg,#ff7d45,#ffdb13,#00a1e3,#0053d6)}
+.canvas-toolbar,.canvas-foot,.history-actions{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;padding:10px 0}
+.canvas-foot{font-size:13px;color:var(--sub)}.canvas-foot span,.icon-tools,.segmented,.filter-row{display:flex;gap:5px;align-items:center}
+.canvas-toolbar .active,.filter-row [aria-pressed=true],.run-list [aria-pressed=true]{background:var(--tint);color:var(--key)}
+.molecule-node,.reaction-node{background:var(--paper);border:1px solid var(--border);border-radius:16px;padding:12px;display:grid;gap:5px;width:260px;text-align:center;box-shadow:var(--shadow);overflow-wrap:anywhere}
+.reaction-node{width:175px;background:var(--tint);font-size:15px}.molecule-node svg{max-height:140px;width:100%}
+.molecule-node small,.reaction-node small,.molecule-node code,.reaction-node span{font-size:13px;color:var(--sub)}
+.topology .molecule-node .molecule{display:none}
+.record-type{color:var(--key);font-size:13px}
+.filter-row{margin-top:12px}
+.sequence-drop{border:1px dashed var(--border);background:var(--rail);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:190px;width:100%;margin-top:20px;border-radius:18px}
+.sequence-drop.drag,.sequence-drop:hover{border-color:var(--key);background:var(--tint)}
+.sequence-drop svg{width:30px;height:30px;color:var(--key)}
+.sequence-drop span,.run-list span,.run-list code{font-size:13px;color:var(--sub)}
+.run-grid{display:grid;grid-template-columns:260px minmax(0,1fr);gap:22px}
+.run-list{overflow:auto;max-height:65vh}
+.run-list button{width:100%;text-align:left;display:grid;gap:4px;overflow-wrap:anywhere;padding:14px}
+.run-list input{width:100%;padding:10px;border-radius:10px;border:1px solid var(--border);background:var(--paper);font-size:14px}
+@container(max-width:760px){.run-grid{grid-template-columns:minmax(0,1fr)}.run-list{max-height:220px}.science-view .viewer-bottom span{display:none}.research-inner nav{flex-wrap:wrap}}
+.summary-box{margin:8px 0;max-height:180px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;padding:8px 14px;background:var(--rail);border-radius:12px;color:var(--sub);font-size:14px}
+.summary-box summary{cursor:pointer;color:var(--ink)}
+.residue-browser{padding:14px;border:1px solid var(--border);border-radius:16px;container:sites / inline-size}
+.residue-head,.residue-head label{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.residue-head{justify-content:space-between}
+.residue-head label{padding:7px 10px;color:var(--sub);border:1px solid var(--border);border-radius:10px;min-width:0}
+.residue-head label{flex-wrap:nowrap}
+.residue-head label:focus-within{border-color:var(--key)}
+.residue-head input{font:inherit;font-size:14px;min-width:0;flex:1;background:var(--paper);color:var(--ink)}
+.residue-head input{border:0;outline:0;width:180px}
+.residue-strip{display:grid;grid-template-columns:30px minmax(0,1fr) 30px;gap:6px;margin-top:12px}
+.residue-strip>div{display:flex;gap:5px;overflow:auto;scrollbar-width:thin}
+.residue-strip button{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:7px 4px;gap:0;background:var(--rail);font-size:13px;font-variant-numeric:tabular-nums}
+.residue-strip>div button{min-width:46px}
+.residue-strip button span+span{font-size:12px;opacity:.8}
+.residue-strip button[aria-pressed=true]{background:var(--key);color:var(--paper)}
+@container sites (max-width:380px){.residue-head label{width:100%}}
+.missing-model{padding:32px 22px;background:var(--rail);border-radius:14px;margin:14px 0}
+.missing-model a{color:var(--key)}
+.structure-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0;color:var(--sub);font-size:14px}
+.structure-tools .solid{margin-left:auto}
+.replay{background:var(--rail);padding:14px;border-radius:16px;margin:12px 0;min-width:0}
+.replay svg.chart{width:100%;height:130px;display:block}
+.replay input[type=range]{flex:1;min-width:95px;accent-color:var(--key)}
+.replay label{display:inline-flex;gap:8px;align-items:center}
+.replay .meter{font-variant-numeric:tabular-nums;display:flex;gap:16px;flex-wrap:wrap}
+.replay .row-actions select{padding:6px;background:var(--paper);border:1px solid var(--border);border-radius:8px}
+.route-with-picker{display:grid;grid-template-columns:minmax(0,1fr) minmax(305px,34%);gap:18px;align-items:start}
+.reaction-panel{display:flex;flex-direction:column;max-height:clamp(460px,63vh,735px);padding:17px;background:var(--rail);border-radius:16px;min-width:0;font-size:14px}
+.reaction-heading,.enzyme-choice>div{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.reaction-heading strong{font-size:17px}
+.reaction-panel label{color:var(--sub);margin-top:10px}
+.reaction-panel select{width:100%;min-width:0;padding:9px;border:1px solid var(--border);border-radius:9px;background:var(--paper);color:var(--ink);margin:5px 0}
+.research-inner .reaction-panel>p{max-height:74px;overflow:auto}
+.enzyme-groups{overflow-y:auto;overscroll-behavior:contain;padding-right:4px;margin-top:10px;scrollbar-width:thin}
+.enzyme-groups section+section{margin-top:20px}
+.enzyme-choice{padding:13px;background:var(--paper);border-radius:12px;border:1px solid var(--border);margin-top:8px}
+.enzyme-choice.chosen{border-color:var(--key)}
+.enzyme-choice a{color:var(--key)}
+.enzyme-choice button{font-size:14px;padding:7px 11px}
+.science-view .react-flow__node.selected .reaction-node{outline:2px solid var(--key);outline-offset:3px}
+@media(max-width:900px){.route-with-picker{grid-template-columns:minmax(0,1fr)}.reaction-panel{max-height:60dvh}}

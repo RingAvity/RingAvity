@@ -1,0 +1,364 @@
+:root {
+  font:
+    15px/1.65 'Segoe UI',
+    'Microsoft YaHei UI',
+    sans-serif;
+  --paper: #fff;
+  --rail: #f7f7f6;
+  --ink: #202522;
+  --sub: #6e7571;
+  --border: #e5e7e5;
+  --hover: #eeefee;
+  --key: #145848;
+  --tint: #eaf3ee;
+  --glow: #e4f5ec;
+  --shadow: 0 3px 12px #1724220b, 0 1px 3px #17242206;
+  background: var(--paper);
+  color: var(--ink);
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --paper: #1c1e20;
+  --rail: #171819;
+  --ink: #edeeee;
+  --sub: #a6adaa;
+  --border: #373a3b;
+  --hover: #303435;
+  --key: #91d8c6;
+  --tint: #213c34;
+  --glow: #1f3936;
+  --shadow: 0 4px 14px #0002;
+}
+* {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+a,
+button,
+input,
+textarea,
+select {
+  color: inherit;
+  font: inherit;
+}
+a {
+  text-decoration: none;
+}
+button,
+a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition:
+    background-color 140ms ease,
+    color 140ms ease,
+    transform 120ms ease-out;
+}
+button {
+  border: 0;
+  background: none;
+  padding: 7px 10px;
+  border-radius: 9px;
+  font-size: 14px;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+a:hover {
+  color: var(--key);
+}
+button:hover:not(:disabled) {
+  background: var(--hover);
+}
+button:active:not(:disabled) {
+  transform: scale(0.975);
+}
+:focus-visible {
+  outline: 2px solid var(--key);
+  outline-offset: 3px;
+}
+button svg,
+a svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  stroke-width: 1.7;
+}
+.identity {
+  font:
+    600 25px Georgia,
+    serif;
+  letter-spacing: -1px;
+}
+.solid,
+.outline,
+.sign {
+  padding: 10px 17px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 500;
+  justify-content: center;
+  gap: 10px;
+}
+.solid,
+.solid:hover:not(:disabled) {
+  color: var(--paper);
+  background: var(--ink);
+}
+.solid:hover:not(:disabled) {
+  opacity: 0.87;
+}
+.outline,
+.sign {
+  border: 1px solid var(--border);
+}
+.outline:hover,
+.sign:hover {
+  background: var(--hover);
+  color: var(--ink);
+}
+.portal {
+  max-width: 1360px;
+  padding: 0 5vw;
+  min-height: 100dvh;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+}
+.portal header,
+.portal nav,
+.portal footer,
+.cta,
+.shelfTitle,
+.desk header,
+.standalone header,
+.toolRow,
+.tools,
+.responseActions,
+.rightTools,
+.uploads {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.portal header,
+.portal footer,
+.shelfTitle {
+  justify-content: space-between;
+}
+.portal header {
+  min-height: 84px;
+}
+.portal nav {
+  gap: 22px;
+  font-size: 14px;
+}
+.portal nav button {
+  padding: 6px;
+  gap: 5px;
+}
+.portal .sign {
+  padding: 6px 17px;
+  border-radius: 30px;
+  border-color: var(--ink);
+}
+.portal main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.hero {
+  display: grid;
+  grid-template-columns: 1.12fr 1fr;
+  gap: 2vw;
+  align-items: center;
+  padding: clamp(18px, 5vh, 65px) 0;
+}
+.intro h1 {
+  font:
+    500 clamp(72px, 8.6vw, 128px) / 1.1 Georgia,
+    serif;
+  letter-spacing: -0.062em;
+  margin-left: -0.04em;
+}
+.intro h2 {
+  font-size: clamp(24px, 2.35vw, 36px);
+  font-weight: 550;
+  letter-spacing: -0.04em;
+  line-height: 1.4;
+  margin: 22px 0 12px;
+}
+.intro p,
+.resources p {
+  color: var(--sub);
+  line-height: 1.9;
+  font-size: 16px;
+  max-width: 450px;
+  text-wrap: pretty;
+}
+.cta {
+  margin-top: 34px;
+  flex-wrap: wrap;
+}
+.cta a {
+  padding: 13px 22px;
+  font-size: 15px;
+  border-radius: 14px;
+}
+.cta .solid {
+  background: #17574d;
+  color: white;
+}
+.cta .outline {
+  border-color: color-mix(in srgb, var(--ink) 22%, transparent);
+}
+.runtime {
+  margin-top: 19px;
+  font-size: 14px;
+  color: var(--sub);
+}
+.runtime svg {
+  width: 15px;
+}
+.trace {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+.trace:active {
+  cursor: grabbing;
+}
+.exhibit {
+  position: relative;
+  height: clamp(350px, 36vw, 510px);
+  background: radial-gradient(ellipse closest-side, var(--glow), transparent);
+}
+.orbit {
+  position: absolute;
+  inset: 4% 0;
+  aspect-ratio: 1;
+  max-width: 100%;
+  height: 92%;
+  border: 1px solid color-mix(in srgb, var(--key) 12%, transparent);
+  border-radius: 100%;
+  margin: auto;
+  pointer-events: none;
+}
+.orbit:before {
+  content: '';
+  display: block;
+  position: absolute;
+  inset: 9%;
+  border: 1px dashed color-mix(in srgb, var(--key) 15%, transparent);
+  border-radius: 100%;
+}
+.legend,
+.exhibit button {
+  position: absolute;
+  bottom: 4px;
+  color: var(--sub);
+  font-size: 13px;
+}
+.legend {
+  left: 0;
+}
+.legend small {
+  font-size: inherit;
+}
+.exhibit button {
+  right: 0;
+}
+.shelfTitle h3 {
+  font-size: 19px;
+  font-weight: 550;
+}
+.shelfTitle a {
+  font-size: 14px;
+  color: var(--sub);
+}
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin: 16px 0 6vh;
+}
+.gallery > a {
+  min-width: 0;
+  gap: 14px;
+  padding: 12px 18px 12px 12px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+}
+.gallery > a:hover {
+  box-shadow: var(--shadow);
+  transform: translateY(-2px);
+}
+.gallery strong {
+  font-size: 16px;
+  font-weight: 550;
+}
+.gallery > a > svg,
+.resource > svg:last-child {
+  margin-left: auto;
+  color: var(--sub);
+}
+.mini {
+  flex: none;
+  width: clamp(60px, 6.3vw, 92px);
+  aspect-ratio: 1;
+  border-radius: 12px;
+}
+.mini canvas {
+  pointer-events: none;
+}
+.tone0 {
+  background: var(--glow);
+}
+.tone1 {
+  background: #ac97ce29;
+}
+.tone2 {
+  background: #e7a26423;
+}
+.portal footer {
+  font-size: 13px;
+  color: var(--sub);
+  padding: 21px 0;
+  border-top: 1px solid var(--border);
+}
+.resources {
+  width: min(100%, 760px);
+  margin: 36px auto 10vh;
+  gap: 15px;
+}
+.resources h1 {
+  font-size: clamp(24px, 4vw, 44px);
+  letter-spacing: -0.04em;
+  margin-top: 12px;
+}
+.resource {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--border);
+  gap: 16px;
+  overflow-wrap: anywhere;
+}
+.resource span {
+  font-size: 14px;
+  color: var(--sub);
+}
+.resource p {
+  max-width: none;
+  font-size: 14px;
+}

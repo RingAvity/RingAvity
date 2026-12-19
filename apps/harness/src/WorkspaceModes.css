@@ -1,0 +1,86 @@
+.workspace-modes {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 11px;
+  background: var(--rail, #f1f0f6);
+  color: var(--sub, #676271);
+  white-space: nowrap;
+  flex: none;
+}
+.workspace-modes > button,
+.workspace-modes > a,
+.workspace-modes > span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  padding: 0 13px;
+  font-size: 14px;
+  line-height: 1.35;
+  font-weight: 500;
+  border-radius: 8px;
+  color: inherit;
+  text-decoration: none;
+}
+.workspace-modes > button[aria-pressed=true],
+.workspace-modes > span {
+  color: var(--ink, #25232c);
+  background: var(--paper, white);
+  box-shadow: 0 1px 3px #1519221a;
+}
+[data-theme='dark'] .workspace-modes {
+  background: var(--rail, #292831);
+  color: var(--sub, #bbb9c2);
+}
+[data-theme='dark'] .workspace-modes > span {
+  background: var(--paper, #42404d);
+  color: var(--ink, #fff);
+}
+@media (hover: hover) and (pointer: fine) {
+  .workspace-modes > button:not([aria-pressed=true]):hover,
+  .workspace-modes > a:hover {
+    background: var(--hover, #8986931f);
+  }
+}
+.guest-workbench > .workspace-modes,
+.page-content > .workspace-modes {
+  margin-bottom: 16px;
+}
+.conversation {
+  container-type: inline-size;
+}
+@container (max-width: 610px) {
+  .conversation > header:has(.workspace-modes) > b {
+    display: none;
+  }
+  .conversation .workspace-modes > * {
+    font-size: 13px;
+    padding: 0 8px;
+  }
+}
+@container (max-width: 380px) {
+  .conversation > header:has(.workspace-modes) {
+    gap: 2px;
+    padding: 0 5px;
+  }
+  .conversation .workspace-modes > * {
+    font-size: 12px;
+    padding: 0 6px;
+  }
+}
+.review-launch {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 0 0 16px;
+}
+.review-launch span {
+  font-size: 14px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.workspace-modes > button { transition:none; transform:none !important; }
+.conversation > header > .workspace-modes { z-index:1; }

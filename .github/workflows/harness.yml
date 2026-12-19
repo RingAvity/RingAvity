@@ -1,0 +1,66 @@
+name: Harness desktop verification
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['apps/desktop/package.json']
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.event_name == 'workflow_dispatch' || github.event.head_commit.message == 'Release RingAvity Harness 1.0.0'
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-24.04, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python apps/desktop/build.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-${{ matrix.os }}
+          path: apps/desktop/artifacts/*
+          if-no-files-found: error
+          retention-days: 5
+  stage:
+    if: github.ref == 'refs/heads/main' && github.repository == 'RingAvity/RingAvity'
+    needs: verify
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: packages
+          merge-multiple: true
+      - name: Verify archives and stage version 1.0.0
+        working-directory: packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          test -s RingAvity-win32-x64.zip
+          test -s RingAvity-linux-x64.tar.gz
+          test -s RingAvity-darwin-arm64.zip
+          sha256sum RingAvity-* > SHA256SUMS
+          for file in RingAvity-*.zip; do unzip -tq "$file"; done
+          tar -tzf RingAvity-linux-x64.tar.gz >/dev/null
+          sha256sum -c SHA256SUMS
+          if gh release view v1.0.0 >/dev/null 2>&1; then
+            gh release upload v1.0.0 RingAvity-* SHA256SUMS --clobber
+          else
+            gh release create v1.0.0 --draft --target "$GITHUB_SHA" --title "RingAvity Harness 1.0.0" --notes "Select enzymes directly on a pathway, view structures in 3D, read papers with RingAgent and play trajectories. Bring your files into the desktop workspace on Windows, macOS and Linux." RingAvity-* SHA256SUMS
+          fi
+          if [ "$GITHUB_EVENT_NAME" = push ]; then
+            mkdir verify
+            gh release download v1.0.0 --dir verify
+            (cd verify && sha256sum -c ../SHA256SUMS)
+            gh release edit v1.0.0 --draft=false --latest
+          fi

@@ -1,0 +1,316 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ringavity.org/schemas/docking-job-v1.json",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "job_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{8,80}$"
+    },
+    "attempt_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{8,80}$"
+    },
+    "input_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "study_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{8,80}$"
+    },
+    "protocol": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "const": "rigid_receptor_docking_v1"
+        },
+        "engine": {
+          "enum": [
+            "vina",
+            "gnina"
+          ]
+        },
+        "seed": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "exhaustiveness": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 32
+        },
+        "max_poses": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9
+        },
+        "box_center_A": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "box_size_A": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 8,
+            "maximum": 40
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "ph": {
+          "type": "number",
+          "minimum": 3,
+          "maximum": 11
+        },
+        "gnina_cnn_mode": {
+          "enum": [
+            "rescore",
+            "none"
+          ]
+        },
+        "timeout_seconds": {
+          "type": "integer",
+          "minimum": 60,
+          "maximum": 3300
+        },
+        "preparation_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        }
+      },
+      "required": [
+        "name",
+        "engine",
+        "seed",
+        "exhaustiveness",
+        "max_poses",
+        "box_center_A",
+        "box_size_A",
+        "ph",
+        "gnina_cnn_mode",
+        "timeout_seconds",
+        "preparation_version"
+      ]
+    },
+    "receptors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{8,80}$"
+          },
+          "kind": {
+            "enum": [
+              "wild_type",
+              "variant"
+            ]
+          },
+          "file": {
+            "$ref": "#/$defs/file"
+          },
+          "provider": {
+            "enum": [
+              "pdb",
+              "alphafold_db",
+              "independent_model",
+              "user_upload"
+            ]
+          },
+          "use_scope": {
+            "const": "docking_eligible"
+          },
+          "sequence_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "selected_chains": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 16
+            },
+            "minItems": 1,
+            "maxItems": 12
+          },
+          "assembly_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "keep_components": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 16
+            },
+            "maxItems": 64
+          },
+          "prepare_profile": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "source_record_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "file",
+          "provider",
+          "use_scope",
+          "sequence_sha256",
+          "selected_chains",
+          "assembly_id",
+          "keep_components",
+          "prepare_profile",
+          "source_record_id"
+        ]
+      },
+      "minItems": 1,
+      "maxItems": 4
+    },
+    "ligand": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "compound_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "role": {
+          "enum": [
+            "substrate",
+            "comparison_ligand"
+          ]
+        },
+        "file": {
+          "$ref": "#/$defs/file"
+        },
+        "inchi_key": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "smiles": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8000
+        },
+        "formal_charge": {
+          "type": "integer",
+          "minimum": -10,
+          "maximum": 10
+        }
+      },
+      "required": [
+        "compound_id",
+        "role",
+        "file",
+        "inchi_key",
+        "smiles",
+        "formal_charge"
+      ]
+    },
+    "storage": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "bucket": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 63
+        },
+        "input_prefix": {
+          "type": "string",
+          "pattern": "^ringavity/jobs/[A-Za-z0-9_-]+/[A-Za-z0-9_-]+/input/$"
+        },
+        "output_prefix": {
+          "type": "string",
+          "pattern": "^ringavity/jobs/[A-Za-z0-9_-]+/[A-Za-z0-9_-]+/output/$"
+        }
+      },
+      "required": [
+        "bucket",
+        "input_prefix",
+        "output_prefix"
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "job_id",
+    "attempt_id",
+    "input_sha256",
+    "study_id",
+    "protocol",
+    "receptors",
+    "ligand",
+    "storage"
+  ],
+  "$defs": {
+    "file": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "artifact_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{8,80}$"
+        },
+        "object_key": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100000000
+        },
+        "format": {
+          "enum": [
+            "pdb",
+            "cif",
+            "sdf",
+            "mol2",
+            "pdbqt",
+            "json"
+          ]
+        }
+      },
+      "required": [
+        "artifact_id",
+        "object_key",
+        "sha256",
+        "bytes",
+        "format"
+      ]
+    }
+  }
+}

@@ -1,0 +1,4 @@
+allowBuilds:
+  '@scarf/scarf': false
+minimumReleaseAgeExclude:
+  - lucide-react@1.91.0
