@@ -130,9 +130,11 @@ function summarizeToolTrace(name, rawArgs, result) {
   try {
     const a = typeof rawArgs === 'string' ? JSON.parse(rawArgs || '{}') : rawArgs || {}
     if (a.path) detail = a.path
+    else if (a.compound) detail = String(a.compound).slice(0, 48)
+    else if (a.accession) detail = `${a.accession}${Array.isArray(a.mutations) ? ' [' + a.mutations.slice(0, 4).join(', ') + ']' : ''}`
     else if (a.language) detail = a.language
     else if (a.command) detail = String(a.command).slice(0, 60)
-    else if (a.query) detail = String(a.query).slice(0, 40)
+    else if (a.query) detail = String(a.query).slice(0, 48)
   } catch {}
   const status = result?.ok ? 'ok' : `error: ${result?.error || 'exit ' + result?.exit_code}`
   return `\n> \`${name}\`${detail ? ` (${detail})` : ''} — ${status}\n`

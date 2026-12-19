@@ -164,7 +164,7 @@ function University({ connect }: { connect: () => Promise<void> }) {
               width="190"
               height="190"
               src={image}
-              alt={t('福师大扫码登录', 'Fujian Normal University sign-in')}
+              alt={t('内部扫码登录', 'Internal QR sign-in')}
             />
           )}
           <p>

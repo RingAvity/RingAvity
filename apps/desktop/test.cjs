@@ -5,7 +5,14 @@ const { join } = require('node:path')
 const { tmpdir } = require('node:os')
 const http = require('node:http')
 const { projectStore, stream } = require('./store.cjs')
-const { executeTool } = require('./tools.cjs')
+const {
+  TOOL_DEFINITIONS,
+  executeTool,
+  buildAgentSystemPrompt,
+  normalizeEnzymeQuery,
+  normalizeCompoundQuery,
+  parseCifGeometry,
+} = require('./tools.cjs')
 
 test('restore a document after reopening the project store', () => {
   const location = mkdtempSync(join(tmpdir(), 'ringavity-store-'))
@@ -134,4 +141,54 @@ test('multi-turn SSE tool-calling loop executes local file read & code and strea
     server.close()
     rmSync(dir, { recursive: true, force: true })
   }
+})
+
+test('agent system prompt includes real date/time, natural non-AI tone, scientific tools, and zero Bocha references', () => {
+  const prompt = buildAgentSystemPrompt()
+  assert.match(prompt, /ISO: \d{4}-\d{2}-\d{2}/)
+  assert.match(prompt, /lookup_enzyme_and_structure/)
+  assert.match(prompt, /lookup_pathway/)
+  assert.match(prompt, /search_literature/)
+  assert.match(prompt, /verify_mutation_sites/)
+  assert.equal(/bocha|博查/i.test(prompt), false)
+
+  const names = TOOL_DEFINITIONS.map((t) => t.function.name)
+  for (const req of ['lookup_enzyme_and_structure', 'lookup_pathway', 'search_literature', 'verify_mutation_sites']) {
+    assert.equal(names.includes(req), true, `Missing tool ${req}`)
+  }
+  assert.equal(names.some((n) => /bocha|web_search/i.test(n)), false)
+})
+
+test('fuzzy enzyme/compound normalization and 3D mmCIF BAHD motif + pocket parser', () => {
+  assert.equal(normalizeEnzymeQuery('我想改造 GS Beat'), 'JsBEAT1')
+  assert.equal(normalizeEnzymeQuery('矮牵牛 CFAT'), 'PhCFAT')
+  assert.equal(normalizeCompoundQuery('水杨酸甲酯合成途径'), 'methyl salicylate')
+  assert.equal(normalizeCompoundQuery('2-苯乙醇'), '2-phenylethanol')
+
+  // Minimal synthetic 400-aa BAHD mmCIF with H161-A-V-A-D165 and D383-F-G-W386-G + nearby pocket residue C291
+  const lines = [
+    '_atom_site.group_PDB',
+    '_atom_site.label_atom_id',
+    '_atom_site.label_comp_id',
+    '_atom_site.auth_asym_id',
+    '_atom_site.auth_seq_id',
+    '_atom_site.Cartn_x',
+    '_atom_site.Cartn_y',
+    '_atom_site.Cartn_z',
+  ]
+  const special = { 161: 'HIS', 165: 'ASP', 291: 'CYS', 383: 'ASP', 384: 'PHE', 385: 'GLY', 386: 'TRP', 387: 'GLY' }
+  for (let i = 1; i <= 400; i++) {
+    const comp = special[i] || 'ALA'
+    const x = i === 161 ? 0 : i === 291 ? 6.5 : 40 + i * 0.2
+    lines.push(`ATOM CA ${comp} A ${i} ${x.toFixed(1)} 0.0 0.0`)
+  }
+  const geom = parseCifGeometry(lines.join('\n'))
+  assert.ok(geom)
+  assert.equal(geom.length, 400)
+  assert.equal(geom.anchor_pos, 161)
+  assert.equal(geom.catalytic_positions.includes(161), true)
+  assert.equal(geom.catalytic_positions.includes(165), true)
+  assert.equal(geom.catalytic_positions.includes(386), true)
+  assert.equal(geom.pocket_shell.some((p) => p.label === 'C291' && p.dist_to_catalytic_A === 6.5), true)
+  assert.equal(geom.pocket_shell.some((p) => p.pos === 161), false)
 })

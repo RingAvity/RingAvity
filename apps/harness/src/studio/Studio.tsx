@@ -1604,17 +1604,7 @@ function Desk({
                     setModal(resumeSync ? 'sync' : null)
                   }}
                 />
-                <div className="login-back">
-                  <button onClick={closeSignIn}>{t('返回工作台', 'Back to workspace')}</button>
-                  <button
-                    onClick={() => {
-                      closeSignIn()
-                      setModal('model')
-                    }}
-                  >
-                    {t('自带模型', 'Use my model')}
-                  </button>
-                </div>
+
               </>
             )}
             {modal === 'account' && user && (

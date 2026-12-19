@@ -1,1 +1,0 @@
-import{i as e}from"./rolldown-runtime-vfrPO-fZ.js";import{C as t}from"./index--0j-Wqda.js";var n=e(t(),1),r=(0,n.createContext)(`zh`);function i(){let e=(0,n.useContext)(r);return(t,n)=>e===`zh`?t:n}export{i as n,r as t};
